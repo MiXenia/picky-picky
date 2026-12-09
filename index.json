@@ -1,0 +1,177 @@
+{
+ "26.3": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   121,
+   0
+  ]
+ },
+ "26.3-pre-1": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   119,
+   0
+  ]
+ },
+ "26.3-pre-2": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   120,
+   0
+  ]
+ },
+ "26.3-pre-3": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   121,
+   0
+  ]
+ },
+ "26.3-rc-1": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   121,
+   0
+  ]
+ },
+ "26.3-rc-2": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   121,
+   0
+  ]
+ },
+ "26.3-rc-3": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   121,
+   0
+  ]
+ },
+ "26.3-snapshot-10": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   118,
+   0
+  ]
+ },
+ "26.3-snapshot-9": {
+  "biomes": "590acdffe22bbdc4",
+  "data_format": [
+   117,
+   0
+  ]
+ },
+ "26.4": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   129,
+   0
+  ]
+ },
+ "26.4-pre-1": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   128,
+   1
+  ]
+ },
+ "26.4-pre-2": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   128,
+   2
+  ]
+ },
+ "26.4-pre-3": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   128,
+   2
+  ]
+ },
+ "26.4-rc-1": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   129,
+   0
+  ]
+ },
+ "26.4-rc-2": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   129,
+   0
+  ]
+ },
+ "26.4-snapshot-1": {
+  "biomes": "7100c5ecd1ad959c",
+  "data_format": [
+   122,
+   0
+  ]
+ },
+ "26.4-snapshot-10": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   128,
+   0
+  ]
+ },
+ "26.4-snapshot-2": {
+  "biomes": "7100c5ecd1ad959c",
+  "data_format": [
+   122,
+   1
+  ]
+ },
+ "26.4-snapshot-3": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   123,
+   0
+  ]
+ },
+ "26.4-snapshot-4": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   124,
+   0
+  ]
+ },
+ "26.4-snapshot-5": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   125,
+   0
+  ]
+ },
+ "26.4-snapshot-6": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   125,
+   1
+  ]
+ },
+ "26.4-snapshot-7": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   126,
+   0
+  ]
+ },
+ "26.4-snapshot-8": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   127,
+   0
+  ]
+ },
+ "26.4-snapshot-9": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   128,
+   0
+  ]
+ }
+}
