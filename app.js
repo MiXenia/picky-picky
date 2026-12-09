@@ -9,20 +9,18 @@ const state = {
 // Shortcut: $("grid") instead of document.getElementById("grid")
 const $ = (id) => document.getElementById(id);
 const MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
+const DATA = "https://raw.githubusercontent.com/MiXenia/picky-picky/data";
 
 // ---------- startup ----------
 
 async function init() {
   try {
     const manifest = await fetchJSON(MANIFEST);
-    const formats = await fetchJSON("formats.json");
-
-    // 1.18 6D cutoff
-    const cutoff = manifest.versions.find((v) => v.id === "1.18").releaseTime;
+    const index = await fetchJSON(`${DATA}/index.json`);
 
     state.versions = manifest.versions
-      .filter((v) => v.releaseTime >= cutoff)
-      .map((v) => ({id: v.id, type: v.type, data_format: formats[v.id] ?? null }));
+      .filter((v) => index[v.id])
+      .map((v) => ({id: v.id, type: v.type, ...index[v.id]}))
   } catch (e) {
     setStatus(`Couldn't load the version list from Mojangles (${e.message}).`);
     return;
@@ -155,7 +153,7 @@ async function loadVersion(id) {
 
   setStatus(`Loading ${id}…`);
   try {
-    const data = await fetchJSON(`biomes/${id}.json`);
+    const data = await fetchJSON(`${DATA}/biomes/${version.biomes}.json`);
     state.entries = data.biomes;
     state.current = version;
   } catch (e) {
@@ -257,10 +255,6 @@ async function exportPack() {
   const kept = state.entries.filter((entry) => state.enabled.get(entry.biome));
   if (kept.length === 0) {
     setStatus("Turn on at least one biome first.");
-    return;
-  }
-  if (state.current.data_format == null) {
-    setStatus(`formats.json has no data_format for ${state.current.id} yet.`);
     return;
   }
 
