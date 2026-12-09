@@ -15,7 +15,7 @@ const DATA = "https://raw.githubusercontent.com/MiXenia/picky-picky/data";
 async function init() {
   try {
     const [manifest, index, images] = await Promise.all([
-      fetchJson(MANIFEST),
+      fetchJSON(MANIFEST),
       fetchJSON(`${DATA}/index.json`),
       fetchJSON(`${DATA}/images.json`).catch(() => ({})),
     ]);
