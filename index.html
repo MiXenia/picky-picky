@@ -16,11 +16,14 @@
     <label>Version type
       <select id="type-select"><option value="">Choose…</option></select>
     </label>
-    <label id="version-label" hidden>Version
-      <!-- an input + datalist = a dropdown you can also type into to search -->
-      <input id="version-input" list="version-list" placeholder="type or pick a version" autocomplete="off">
-      <datalist id="version-list"></datalist>
-    </label>
+    <div id="version-label" class="field" hidden>
+      <span>Version</span>
+      <!-- a custom searchable dropdown: the input filters, the list is drawn by app.js -->
+      <div class="combo">
+        <input id="version-input" placeholder="Search versions…" autocomplete="off">
+        <ul id="version-options" hidden></ul>
+      </div>
+    </div>
     <p id="status"></p>
   </section>
 

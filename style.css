@@ -8,7 +8,7 @@ body {
 }
 
 section { margin-bottom: 1.5rem; }
-label { display: inline-flex; flex-direction: column; gap: .25rem; margin-right: 1rem; }
+label, .field { display: inline-flex; flex-direction: column; gap: .25rem; margin-right: 1rem; }
 input, select, button { font: inherit; padding: .35rem .5rem; }
 button { cursor: pointer; }
 
@@ -32,3 +32,25 @@ button { cursor: pointer; }
 .tile.off { background: #8e2424; border-color: #e57373; opacity: .75; }
 
 #status { min-height: 1.2em; color: #bbb; }
+
+/* searchable version dropdown */
+.combo { position: relative; }
+#version-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  background: #2a2a33;
+  border: 1px solid #555;
+  border-radius: 6px;
+  z-index: 10;
+}
+#version-options li { padding: .35rem .5rem; cursor: pointer; }
+#version-options li:hover { background: #3a3a46; }
+#version-options li.active { background: #3d5afe; }
+#version-options li.empty { color: #999; cursor: default; }

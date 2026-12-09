@@ -1,6 +1,6 @@
 // Everything the page needs to remember lives in one object.
 const state = {
-  versions: [],        // from versions.json
+  versions: [],        // from Mojang's version manifest
   current: null,       // the version object the user picked
   entries: [],         // every parameter entry from biomes/<id>.json
   enabled: new Map(),  // biome id -> true (on) / false (off)
@@ -33,7 +33,14 @@ async function init() {
   for (const t of types) $("type-select").add(new Option(t, t));
 
   $("type-select").addEventListener("change", onTypeChange);
-  $("version-input").addEventListener("change", onVersionChange);
+  const input = $("version-input");
+  input.addEventListener("focus", () => {        // clicking in opens the full list,
+    input.select();                              // and selects the text so typing replaces it
+    showOptions(true);
+  });
+  input.addEventListener("input", showOptions);   // typing filters it
+  input.addEventListener("keydown", onComboKey);  // arrows / Enter / Escape
+  input.addEventListener("blur", hideOptions);    // clicking away closes it
   $("all-on").addEventListener("click", () => setAll(true));
   $("all-off").addEventListener("click", () => setAll(false));
   $("export").addEventListener("click", exportPack);
@@ -53,17 +60,93 @@ function setStatus(text) {
 
 function onTypeChange() {
   const type = $("type-select").value;
-  const list = $("version-list");
-  list.innerHTML = "";
-  for (const v of state.versions.filter((v) => v.type === type)) {
-    list.append(new Option(v.id));
-  }
   $("version-input").value = "";
+  hideOptions();
   $("version-label").hidden = !type;
+  if (type) $("version-input").focus(); // open the list right away
 }
 
-async function onVersionChange() {
-  const id = $("version-input").value.trim();
+// ---------- the searchable version dropdown ----------
+
+const combo = {
+  options: [], // the versions currently shown in the list
+  active: -1,  // index of the highlighted one (-1 = none)
+};
+
+// Rebuild the list from what's typed so far (or everything, if showAll).
+function showOptions(showAll = false) {
+  const typed = $("version-input").value.trim().toLowerCase();
+  const query = showAll === true ? "" : typed;
+  const type = $("type-select").value;
+
+  combo.options = state.versions.filter(
+    (v) => v.type === type && v.id.toLowerCase().includes(query)
+  );
+
+  // Highlight an exact match if there is one, otherwise the first option.
+  const exact = combo.options.findIndex((v) => v.id.toLowerCase() === typed);
+  combo.active = exact >= 0 ? exact : combo.options.length ? 0 : -1;
+  renderOptions();
+}
+
+function renderOptions() {
+  const list = $("version-options");
+  list.innerHTML = "";
+
+  combo.options.forEach((v, i) => {
+    const li = document.createElement("li");
+    li.textContent = v.id;
+    li.classList.toggle("active", i === combo.active);
+    // mousedown, not click: click fires after the input's blur has
+    // already hidden the list, so the click would never land.
+    li.addEventListener("mousedown", (e) => {
+      e.preventDefault(); // keep focus in the input
+      chooseVersion(v.id);
+    });
+    list.append(li);
+  });
+
+  if (combo.options.length === 0) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "No matching versions";
+    list.append(li);
+  }
+
+  list.hidden = false;
+  list.children[combo.active]?.scrollIntoView({ block: "nearest" });
+}
+
+function hideOptions() {
+  $("version-options").hidden = true;
+}
+
+function onComboKey(e) {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault(); // stop the cursor jumping to the start/end of the text
+    if ($("version-options").hidden) return showOptions();
+    if (combo.options.length === 0) return;
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    // % wraps around: past the bottom goes back to the top and vice versa
+    combo.active = (combo.active + step + combo.options.length) % combo.options.length;
+    renderOptions();
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    const pick = combo.options[combo.active];
+    if (pick) chooseVersion(pick.id);
+  } else if (e.key === "Escape") {
+    hideOptions();
+  }
+}
+
+function chooseVersion(id) {
+  $("version-input").value = id;
+  hideOptions();
+  $("version-input").blur();
+  loadVersion(id);
+}
+
+async function loadVersion(id) {
   const version = state.versions.find((v) => v.id === id);
   if (!version) {
     setStatus(`"${id}" isn't in the version list.`);
@@ -177,7 +260,7 @@ async function exportPack() {
     return;
   }
   if (state.current.data_format == null) {
-    setStatus(`versions.json has no data_format for ${state.current.id} yet.`);
+    setStatus(`formats.json has no data_format for ${state.current.id} yet.`);
     return;
   }
 
