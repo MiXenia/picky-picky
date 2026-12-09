@@ -8,14 +8,23 @@ const state = {
 
 // Shortcut: $("grid") instead of document.getElementById("grid")
 const $ = (id) => document.getElementById(id);
+const MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
 
 // ---------- startup ----------
 
 async function init() {
   try {
-    state.versions = await fetchJSON("versions.json");
+    const manifest = await fetchJSON(MANIFEST);
+    const formats = await fetchJSON("formats.json");
+
+    // 1.18 6D cutoff
+    const cutoff = manifest.versions.find((v) => v.id === "1.18").releaseTime;
+
+    state.versions = manifest.versions
+      .filter((v) => v.releaseTime >= cutoff)
+      .map((v) => ({id: v.id, type: v.type, data_format: formats[v.id] ?? null }));
   } catch (e) {
-    setStatus(`Couldn't load versions.json (${e.message}).`);
+    setStatus(`Couldn't load the version list from Mojangles (${e.message}).`);
     return;
   }
 
