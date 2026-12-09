@@ -5,7 +5,12 @@ from pathlib import Path
 MANIFEST = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
 OUT = Path(sys.argv[1])
 LIMIT = int(os.environ.get("LIMIT",10))
-REPORT = "generated/reports/biome_parameters/minecraft/overworld.json"
+REPORTS = [
+    ("generated/reports/biome_parameters/minecraft/overworld.json",
+     lambda d: d["biomes"]),
+    ("generated/reports/worldgen/minecraft/dimension/overworld.json",
+     lambda d: d["generator"]["biome_source"]["biomes"]),
+]
 
 def get_json(url):
     with urllib.request.urlopen(url) as r:
@@ -30,14 +35,19 @@ def process(entry, work):
 
     java = find_java(meta["javaVersion"]["majorVersion"])
     subprocess.run([java, "-DbundlerMainClass=net.minecraft.data.Main", "-jar", "server.jar", "--reports"], cwd=work, check=True, capture_output=True)
-    report = work / REPORT
-    if not report.exists():
+    biomes = None
+    for rel, extract in REPORTS:
+        path = work / rel
+        if path.exists():
+            biomes = extract(json.loads(path.read_text()))
+            break
+    if biomes is None:
         return None
 
     with zipfile.ZipFile(jar) as z:
         info = json.loads(z.read("version.json"))
 
-    text = json.dumps(json.loads(report.read_text()), separators=(",",":"), sort_keys=True)
+    text = json.dumps({"biomes":biomes},separators=(",",":"),sort_keys=True)
     digest = hashlib.sha256(text.encode()).hexdigest()[:16]
     path = OUT / "biomes" / f"{digest}.json"
     if not path.exists():
@@ -52,7 +62,8 @@ def main():
 
     manifest = get_json(MANIFEST)
     cutoff = next(v for v in manifest["versions"] if v["id"] == "1.18")["releaseTime"]
-    todo = [v for v in manifest["versions"] if v["releaseTime"] >= cutoff and v["id"] not in index]
+    retry = os.environ.get("RETRY_NULLS") == "true"
+    todo = [v for v in manifest["versions"] if v["releaseTime"] >= cutoff and (v["id"] not in index or (retry and index[v["id"]] is None))]
     print(f"{len(todo)} versions need doing, doing up to {LIMIT} at a time!")
 
     for entry in todo[:LIMIT]:
