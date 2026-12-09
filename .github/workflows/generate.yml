@@ -9,6 +9,10 @@ on:
             description: "Retry versions that had no biome data"
             type: boolean
             default: false
+        only:
+            description: "Generate just this version (e.g. 1.18.2)"
+            type: string
+            default: ""
 
 permissions:
   contents: write
@@ -43,6 +47,7 @@ jobs:
         env:
           LIMIT: "25"
           RETRY_NULLS: ${{ inputs.retry_nulls }}
+          ONLY: ${{ inputs.only }}
         run: python tools/generate.py data
 
       - name: Find images

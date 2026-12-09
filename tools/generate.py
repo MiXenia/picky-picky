@@ -64,6 +64,9 @@ def main():
     cutoff = next(v for v in manifest["versions"] if v["id"] == "1.18")["releaseTime"]
     retry = os.environ.get("RETRY_NULLS") == "true"
     todo = [v for v in manifest["versions"] if v["releaseTime"] >= cutoff and (v["id"] not in index or (retry and index[v["id"]] is None))]
+    only = os.environ.get("ONLY")
+    if only:
+        todo = [v for v in manifest["versions"] if v["id"] == only]
     print(f"{len(todo)} versions need doing, doing up to {LIMIT} at a time!")
 
     for entry in todo[:LIMIT]:
