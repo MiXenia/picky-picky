@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>picky-picky</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- JSZip builds the .zip in the browser, so no server is needed -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>picky-picky</h1>
+
+  <section id="version-picker">
+    <label>Version type
+      <select id="type-select"><option value="">Choose…</option></select>
+    </label>
+    <label id="version-label" hidden>Version
+      <!-- an input + datalist = a dropdown you can also type into to search -->
+      <input id="version-input" list="version-list" placeholder="type or pick a version" autocomplete="off">
+      <datalist id="version-list"></datalist>
+    </label>
+    <p id="status"></p>
+  </section>
+
+  <section id="biome-section" hidden>
+    <div class="controls">
+      <button id="all-on">All on</button>
+      <button id="all-off">All off</button>
+      <span id="count"></span>
+    </div>
+    <div id="grid"></div>
+  </section>
+
+  <section id="export-section" hidden>
+    <label>Pack name <input id="pack-name" value="picky-picky"></label>
+    <label>Description <input id="pack-desc" value="Only the biomes I picked"></label>
+    <label>Icon (optional, PNG) <input id="pack-icon" type="file" accept="image/png"></label>
+    <button id="export">Download datapack</button>
+  </section>
+</body>
+</html>
