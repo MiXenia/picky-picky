@@ -39,6 +39,9 @@ jobs:
           LIMIT: "25"
         run: python tools/generate.py data
 
+      - name: Find images
+        run: python tools/images.py data
+
       - name: Commit and push
         working-directory: data
         run: |

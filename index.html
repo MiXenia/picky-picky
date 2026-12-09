@@ -24,7 +24,7 @@
         <ul id="version-options" hidden></ul>
       </div>
     </div>
-    <p id="status"></p>
+    <p id="status" class="status"></p>
   </section>
 
   <section id="biome-section" hidden>
@@ -37,10 +37,34 @@
   </section>
 
   <section id="export-section" hidden>
+    <label>Terrain
+      <select id="terrain-select">
+        <option value="minecraft:overworld">Normal</option>
+        <option value="minecraft:large_biomes">Large biomes</option>
+        <option value="minecraft:amplified">Amplified</option>
+        <option value="minecraft:caves">Caves (bedrock ceiling)</option>
+        <option value="minecraft:floating_islands">Floating islands (sky)</option>
+        <option value="minecraft:nether">Nether-style</option>
+        <option value="minecraft:end">End-style</option>
+      </select>
+    </label>
+    <label>Biome layout
+      <select id="layout-select">
+        <option value="multi_noise">Natural</option>
+        <option value="checkerboard">Checkerboard</option>
+        <option value="fixed">Single biome</option>
+        <option value="the_end">End islands (ignores picks)</option>
+      </select>
+    </label>
+    <label id="scale-label" hidden>Square size
+      <input id="scale" type="number" min="0" max="62" value="2">
+    </label>
     <label>Pack name <input id="pack-name" value="picky-picky"></label>
     <label>Description <input id="pack-desc" value="Only the biomes I picked"></label>
     <label>Icon (optional, PNG) <input id="pack-icon" type="file" accept="image/png"></label>
     <button id="export">Download datapack</button>
+    <p id="export-status" class="status"></p>
   </section>
+  <footer>Biome images from the <a href="https://minecraft.wiki">Minecraft Wiki</a> (CC BY-NC-SA 3.0).<br><i><small>Meows at mew extensively because mew noticed me!</small></i></footer>
 </body>
 </html>
