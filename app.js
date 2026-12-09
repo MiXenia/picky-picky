@@ -1,12 +1,11 @@
-// Everything the page needs to remember lives in one object.
 const state = {
-  versions: [],        // from Mojang's version manifest
-  current: null,       // the version object the user picked
-  entries: [],         // every parameter entry from biomes/<id>.json
-  enabled: new Map(),  // biome id -> true (on) / false (off)
+  versions: [],
+  current: null,
+  entries: [],
+  enabled: new Map(),
+  images: {},
 };
 
-// Shortcut: $("grid") instead of document.getElementById("grid")
 const $ = (id) => document.getElementById(id);
 const MANIFEST = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
 const DATA = "https://raw.githubusercontent.com/MiXenia/picky-picky/data";
@@ -15,33 +14,40 @@ const DATA = "https://raw.githubusercontent.com/MiXenia/picky-picky/data";
 
 async function init() {
   try {
-    const manifest = await fetchJSON(MANIFEST);
-    const index = await fetchJSON(`${DATA}/index.json`);
+    const [manifest, index, images] = await Promise.all([
+      fetchJson(MANIFEST),
+      fetchJSON(`${DATA}/index.json`),
+      fetchJSON(`${DATA}/images.json`).catch(() => ({})),
+    ]);
+    state.images = images;
 
     state.versions = manifest.versions
       .filter((v) => index[v.id])
-      .map((v) => ({id: v.id, type: v.type, ...index[v.id]}))
+      .map((v) => ({id: v.id, type: v.type, ...index[v.id]}));
   } catch (e) {
     setStatus(`Couldn't load the version list from Mojangles (${e.message}).`);
     return;
   }
 
-  // Fill the "version type" dropdown with each type once (release, snapshot...)
   const types = [...new Set(state.versions.map((v) => v.type))];
   for (const t of types) $("type-select").add(new Option(t, t));
 
   $("type-select").addEventListener("change", onTypeChange);
   const input = $("version-input");
-  input.addEventListener("focus", () => {        // clicking in opens the full list,
-    input.select();                              // and selects the text so typing replaces it
+  input.addEventListener("focus", () => {
+    input.select();
     showOptions(true);
   });
-  input.addEventListener("input", showOptions);   // typing filters it
-  input.addEventListener("keydown", onComboKey);  // arrows / Enter / Escape
-  input.addEventListener("blur", hideOptions);    // clicking away closes it
+  input.addEventListener("input", showOptions);
+  input.addEventListener("keydown", onComboKey);
+  input.addEventListener("blur", hideOptions);
   $("all-on").addEventListener("click", () => setAll(true));
   $("all-off").addEventListener("click", () => setAll(false));
   $("export").addEventListener("click", exportPack);
+
+  $("layout-select").addEventListener("change", () => {
+    $("scale-label").hidden = $("layout-select").value !== "checkerboard";
+  });
 }
 
 async function fetchJSON(url) {
@@ -50,8 +56,8 @@ async function fetchJSON(url) {
   return res.json();
 }
 
-function setStatus(text) {
-  $("status").textContent = text;
+function setStatus(text, where = "status") {
+  $(where).textContent = text;
 }
 
 // ---------- picking a version ----------
@@ -61,17 +67,17 @@ function onTypeChange() {
   $("version-input").value = "";
   hideOptions();
   $("version-label").hidden = !type;
-  if (type) $("version-input").focus(); // open the list right away
+  if (type) $("version-input").focus();
 }
 
 // ---------- the searchable version dropdown ----------
 
 const combo = {
-  options: [], // the versions currently shown in the list
-  active: -1,  // index of the highlighted one (-1 = none)
+  options: [],
+  active: -1,
 };
 
-// Rebuild the list from what's typed so far (or everything, if showAll).
+
 function showOptions(showAll = false) {
   const typed = $("version-input").value.trim().toLowerCase();
   const query = showAll === true ? "" : typed;
@@ -80,8 +86,7 @@ function showOptions(showAll = false) {
   combo.options = state.versions.filter(
     (v) => v.type === type && v.id.toLowerCase().includes(query)
   );
-
-  // Highlight an exact match if there is one, otherwise the first option.
+  
   const exact = combo.options.findIndex((v) => v.id.toLowerCase() === typed);
   combo.active = exact >= 0 ? exact : combo.options.length ? 0 : -1;
   renderOptions();
@@ -95,10 +100,9 @@ function renderOptions() {
     const li = document.createElement("li");
     li.textContent = v.id;
     li.classList.toggle("active", i === combo.active);
-    // mousedown, not click: click fires after the input's blur has
-    // already hidden the list, so the click would never land.
+    
     li.addEventListener("mousedown", (e) => {
-      e.preventDefault(); // keep focus in the input
+      e.preventDefault();
       chooseVersion(v.id);
     });
     list.append(li);
@@ -121,11 +125,11 @@ function hideOptions() {
 
 function onComboKey(e) {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault(); // stop the cursor jumping to the start/end of the text
+    e.preventDefault();
     if ($("version-options").hidden) return showOptions();
     if (combo.options.length === 0) return;
     const step = e.key === "ArrowDown" ? 1 : -1;
-    // % wraps around: past the bottom goes back to the top and vice versa
+    
     combo.active = (combo.active + step + combo.options.length) % combo.options.length;
     renderOptions();
   } else if (e.key === "Enter") {
@@ -160,20 +164,20 @@ async function loadVersion(id) {
     setStatus(`Couldn't load biomes for ${id} (${e.message}).`);
     return;
   }
-
-  // One biome can have many entries, so the Map keeps each id once.
+  
   state.enabled = new Map();
   for (const entry of state.entries) state.enabled.set(entry.biome, true);
 
   buildGrid();
   setStatus(`${id}: ${state.enabled.size} biomes, ${state.entries.length} parameter entries.`);
   $("biome-section").hidden = false;
+  setStatus("", "export-status");
   $("export-section").hidden = false;
 }
 
 // ---------- the biome grid ----------
 
-// "minecraft:ice_caves" -> "Ice Caves"
+
 function prettyName(biomeId) {
   return biomeId
     .split(":")[1]
@@ -190,8 +194,16 @@ function buildGrid() {
   for (const id of ids) {
     const tile = document.createElement("button");
     tile.className = "tile";
-    tile.dataset.biome = id;          // remember which biome this tile is
-    tile.textContent = prettyName(id);
+    tile.dataset.biome = id;
+    const url = state.images[id];
+    if (url) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = url;
+      img.loading = "lazy";
+      tile.append(img);
+    }
+    tile.append(prettyName(id));
     tile.title = id;
     tile.addEventListener("click", () => {
       state.enabled.set(id, !state.enabled.get(id));
@@ -202,7 +214,6 @@ function buildGrid() {
   refreshTiles();
 }
 
-// Make every tile's color match state.enabled, and update the counter.
 function refreshTiles() {
   let onCount = 0;
   for (const tile of $("grid").children) {
@@ -212,7 +223,6 @@ function refreshTiles() {
     if (on) onCount++;
   }
   $("count").textContent = `${onCount} / ${state.enabled.size} on`;
-  $("export").disabled = onCount === 0;
 }
 
 function setAll(value) {
@@ -237,24 +247,44 @@ function makeMcmeta() {
   return { pack };
 }
 
-function makeDimension(keptEntries) {
+function pickedIds() {
+  return [...state.enabled].filter(([id,on]) => on).map(([id]) => id);
+}
+
+function makeBiomeSource(kept) {
+    switch ($("layout-select").value) {
+    case "checkerboard":
+      return {type: "minecraft:checkerboard", biomes: pickedIds(), scale: Number($("scale").value)};
+    case "fixed":
+      return {type: "minecraft:fixed", biome: pickedIds()[0]};
+    case "the_end":
+      return {type: "minecraft:the_end"};
+    default:
+      return {type: "minecraft:multi_noise", biomes: kept};
+  }
+}
+
+function makeDimension(kept) {
   return {
     type: "minecraft:overworld",
     generator: {
       type: "minecraft:noise",
-      settings: "minecraft:overworld",
-      biome_source: {
-        type: "minecraft:multi_noise",
-        biomes: keptEntries,
-      },
+      settings: $("terrain-select").value,
+      biome_source: makeBiomeSource(kept),
     },
   };
 }
 
 async function exportPack() {
   const kept = state.entries.filter((entry) => state.enabled.get(entry.biome));
-  if (kept.length === 0) {
-    setStatus("Turn on at least one biome first.");
+  const layout = $("layout-select").value;
+  const count = pickedIds().length;
+  if (layout === "fixed" && count !== 1) {
+    setStatus("Fixed worlds require exactly one biome.","export-status");
+    return;
+  }
+  if (layout !== "the_end" && count === 0) {
+    setStatus("This world type needs at least one biome.","export-status");
     return;
   }
 
@@ -267,15 +297,14 @@ async function exportPack() {
 
   const blob = await zip.generateAsync({ type: "blob" });
   const name = ($("pack-name").value.trim() || "picky-picky").replace(/[^\w.-]+/g, "_");
-
-  // Make a temporary link to the zip and "click" it to download.
+  
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = `${name}.zip`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 
-  setStatus(`Built ${name}.zip with ${kept.length} entries.`);
+  setStatus(`Built ${name}.zip with your selections!`,"export-status");
 }
 
 init();

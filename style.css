@@ -30,8 +30,16 @@ button { cursor: pointer; }
 }
 .tile.on  { background: #2e7d32; border-color: #66bb6a; }
 .tile.off { background: #8e2424; border-color: #e57373; opacity: .75; }
+.tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: .4rem;
+}
 
-#status { min-height: 1.2em; color: #bbb; }
+.status { min-height: 1.2em; color: #bbb; }
 
 /* searchable version dropdown */
 .combo { position: relative; }
