@@ -1,8 +1,183 @@
 {
+ "1.21.10": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
+ "1.21.10-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
  "1.21.11": {
   "biomes": "5b2d3c7d5fdd529c",
   "data_format": [
    94,
+   1
+  ]
+ },
+ "1.21.11-pre1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   0
+  ]
+ },
+ "1.21.11-pre2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   0
+  ]
+ },
+ "1.21.11-pre3": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   0
+  ]
+ },
+ "1.21.11-pre4": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   1
+  ]
+ },
+ "1.21.11-pre5": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   1
+  ]
+ },
+ "1.21.11-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   1
+  ]
+ },
+ "1.21.11-rc2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   1
+  ]
+ },
+ "1.21.11-rc3": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   94,
+   1
+  ]
+ },
+ "1.21.9": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
+ "1.21.9-pre1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   87,
+   1
+  ]
+ },
+ "1.21.9-pre2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
+ "1.21.9-pre3": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
+ "1.21.9-pre4": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
+ "1.21.9-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   88,
+   0
+  ]
+ },
+ "25w36a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   86,
+   0
+  ]
+ },
+ "25w36b": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   86,
+   0
+  ]
+ },
+ "25w37a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   87,
+   0
+  ]
+ },
+ "25w41a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   89,
+   0
+  ]
+ },
+ "25w42a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   90,
+   0
+  ]
+ },
+ "25w43a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   91,
+   0
+  ]
+ },
+ "25w44a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   92,
+   0
+  ]
+ },
+ "25w45a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   93,
+   0
+  ]
+ },
+ "25w46a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   93,
    1
   ]
  },
