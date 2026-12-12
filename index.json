@@ -76,6 +76,58 @@
    1
   ]
  },
+ "1.21.4": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 61
+ },
+ "1.21.4-pre1": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 60
+ },
+ "1.21.4-pre2": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 61
+ },
+ "1.21.4-pre3": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 61
+ },
+ "1.21.4-rc1": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 61
+ },
+ "1.21.4-rc2": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 61
+ },
+ "1.21.4-rc3": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 61
+ },
+ "1.21.5": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 71
+ },
+ "1.21.5-pre1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 70
+ },
+ "1.21.5-pre2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 71
+ },
+ "1.21.5-pre3": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 71
+ },
+ "1.21.5-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 71
+ },
+ "1.21.5-rc2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 71
+ },
  "1.21.6": {
   "biomes": "5b2d3c7d5fdd529c",
   "data_format": 80
@@ -161,6 +213,54 @@
    88,
    0
   ]
+ },
+ "24w45a": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 59
+ },
+ "24w46a": {
+  "biomes": "4700badbdf0e55d0",
+  "data_format": 60
+ },
+ "25w02a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 62
+ },
+ "25w03a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 63
+ },
+ "25w04a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 64
+ },
+ "25w05a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 65
+ },
+ "25w06a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 66
+ },
+ "25w07a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 67
+ },
+ "25w08a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 68
+ },
+ "25w09a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 69
+ },
+ "25w09b": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 69
+ },
+ "25w10a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 70
  },
  "25w14craftmine": {
   "biomes": "ab1efbcd3b5c67d2",
