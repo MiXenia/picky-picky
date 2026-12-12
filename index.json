@@ -76,6 +76,50 @@
    1
   ]
  },
+ "1.21.6": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 80
+ },
+ "1.21.6-pre1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 79
+ },
+ "1.21.6-pre2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 79
+ },
+ "1.21.6-pre3": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 80
+ },
+ "1.21.6-pre4": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 80
+ },
+ "1.21.6-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 80
+ },
+ "1.21.7": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 81
+ },
+ "1.21.7-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 80
+ },
+ "1.21.7-rc2": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 81
+ },
+ "1.21.8": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 81
+ },
+ "1.21.8-rc1": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 81
+ },
  "1.21.9": {
   "biomes": "5b2d3c7d5fdd529c",
   "data_format": [
@@ -115,6 +159,80 @@
   "biomes": "5b2d3c7d5fdd529c",
   "data_format": [
    88,
+   0
+  ]
+ },
+ "25w14craftmine": {
+  "biomes": "ab1efbcd3b5c67d2",
+  "data_format": 71
+ },
+ "25w15a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 72
+ },
+ "25w16a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 73
+ },
+ "25w17a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 74
+ },
+ "25w18a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 75
+ },
+ "25w19a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 76
+ },
+ "25w20a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 77
+ },
+ "25w21a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": 78
+ },
+ "25w31a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   82,
+   0
+  ]
+ },
+ "25w32a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   83,
+   0
+  ]
+ },
+ "25w33a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   83,
+   1
+  ]
+ },
+ "25w34a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   84,
+   0
+  ]
+ },
+ "25w34b": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   84,
+   0
+  ]
+ },
+ "25w35a": {
+  "biomes": "5b2d3c7d5fdd529c",
+  "data_format": [
+   85,
    0
   ]
  },
