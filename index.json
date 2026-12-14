@@ -1,7 +1,51 @@
 {
+ "1.20.5": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.5-pre1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 39
+ },
+ "1.20.5-pre2": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 40
+ },
+ "1.20.5-pre3": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.5-pre4": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.5-rc1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.5-rc2": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.5-rc3": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.6": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
+ "1.20.6-rc1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 41
+ },
  "1.21": {
   "biomes": "93cfc72a24ca7b95",
   "data_format": 48
+ },
+ "1.21-pre1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 46
  },
  "1.21-pre2": {
   "biomes": "93cfc72a24ca7b95",
@@ -277,6 +321,62 @@
    88,
    0
   ]
+ },
+ "24w07a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 32
+ },
+ "24w09a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 33
+ },
+ "24w10a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 34
+ },
+ "24w11a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 35
+ },
+ "24w12a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 36
+ },
+ "24w13a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 37
+ },
+ "24w14a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 38
+ },
+ "24w14potato": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 36
+ },
+ "24w18a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 42
+ },
+ "24w19a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 43
+ },
+ "24w19b": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 43
+ },
+ "24w20a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 44
+ },
+ "24w21a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 45
+ },
+ "24w21b": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 45
  },
  "24w33a": {
   "biomes": "93cfc72a24ca7b95",
