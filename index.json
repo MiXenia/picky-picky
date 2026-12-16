@@ -1,4 +1,76 @@
 {
+ "1.20": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre2": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre3": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre4": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre5": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre6": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-pre7": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20-rc1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20.1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20.1-rc1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "1.20.2": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
+ "1.20.2-pre1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
+ "1.20.2-pre2": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
+ "1.20.2-pre3": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
+ "1.20.2-pre4": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
+ "1.20.2-rc1": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
+ "1.20.2-rc2": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 18
+ },
  "1.20.3": {
   "biomes": "93cfc72a24ca7b95",
   "data_format": 26
@@ -353,6 +425,30 @@
    88,
    0
   ]
+ },
+ "23w17a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 14
+ },
+ "23w18a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 15
+ },
+ "23w31a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 16
+ },
+ "23w32a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 17
+ },
+ "23w33a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 17
+ },
+ "23w35a": {
+  "biomes": "93cfc72a24ca7b95",
+  "data_format": 17
  },
  "23w40a": {
   "biomes": "93cfc72a24ca7b95",
@@ -1207,6 +1303,13 @@
   ]
  },
  "26.4.1-rc-2": {
+  "biomes": "83fc68589239649b",
+  "data_format": [
+   129,
+   0
+  ]
+ },
+ "26.4.1-rc-3": {
   "biomes": "83fc68589239649b",
   "data_format": [
    129,
