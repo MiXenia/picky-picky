@@ -1,5 +1,45 @@
 {
+ "1.18.1": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "1.18.1-rc3": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "1.18.2": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 9
+ },
+ "1.18.2-pre1": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 9
+ },
+ "1.18.2-pre2": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 9
+ },
+ "1.18.2-pre3": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 9
+ },
+ "1.18.2-rc1": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 9
+ },
  "1.19": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-pre1": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-pre2": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-pre3": {
   "biomes": "4c783ce2f35c93b3",
   "data_format": 10
  },
@@ -557,6 +597,66 @@
    88,
    0
   ]
+ },
+ "22w03a": {
+  "biomes": "2d0a5df5ddd9abb3",
+  "data_format": 8
+ },
+ "22w05a": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "22w06a": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "22w07a": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "22w11a": {
+  "biomes": "cd35f159b21ac914",
+  "data_format": 10
+ },
+ "22w12a": {
+  "biomes": "cd35f159b21ac914",
+  "data_format": 10
+ },
+ "22w13a": {
+  "biomes": "b44a0a8831892e5d",
+  "data_format": 10
+ },
+ "22w13oneblockatatime": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 9
+ },
+ "22w14a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w15a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w16a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w16b": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w17a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w18a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w19a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
  },
  "22w24a": {
   "biomes": "4c783ce2f35c93b3",
