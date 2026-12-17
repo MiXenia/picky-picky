@@ -1,5 +1,21 @@
 {
+ "1.18": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
  "1.18.1": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "1.18.1-pre1": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "1.18.1-rc1": {
+  "biomes": "123d686bbc0a8601",
+  "data_format": 8
+ },
+ "1.18.1-rc2": {
   "biomes": "123d686bbc0a8601",
   "data_format": 8
  },
