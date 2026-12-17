@@ -1,5 +1,81 @@
 {
+ "1.19": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-pre4": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-pre5": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-rc1": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19-rc2": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-pre1": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-pre2": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-pre3": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-pre4": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-pre5": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-pre6": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-rc1": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-rc2": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.1-rc3": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.2": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.2-rc1": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.2-rc2": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
  "1.19.3": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "1.19.3-pre1": {
   "biomes": "4c783ce2f35c93b3",
   "data_format": 10
  },
@@ -481,6 +557,30 @@
    88,
    0
   ]
+ },
+ "22w24a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w42a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w43a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w44a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w45a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
+ },
+ "22w46a": {
+  "biomes": "4c783ce2f35c93b3",
+  "data_format": 10
  },
  "23w03a": {
   "biomes": "4c783ce2f35c93b3",
